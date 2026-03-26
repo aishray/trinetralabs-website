@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AILA Live — India's Live Shopping Platform</title>
+  <meta name="description" content="Shop live with your favorite sellers. Watch, chat, buy — all in real-time. AILA Live brings the energy of live commerce to your phone.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1A1A1A;
+      background: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* ─── Nav ─── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: #013220;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 24px;
+      font-weight: 900;
+      color: #D1F2EB;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: #50C878; }
+    .nav-links a {
+      color: #D1F2EB;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      margin-left: 24px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #50C878; }
+
+    /* ─── Hero ─── */
+    .hero {
+      background: linear-gradient(135deg, #013220 0%, #0B6E4F 50%, #013220 100%);
+      padding: 100px 32px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 70%, rgba(80,200,120,0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 30%, rgba(209,242,235,0.1) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-20px, -20px); }
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .hero h1 span { color: #50C878; }
+    .hero p {
+      font-size: 18px;
+      color: #D1F2EB;
+      line-height: 1.6;
+      margin-bottom: 36px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .badge:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .badge-primary { background: #50C878; color: #013220; }
+    .badge-secondary { background: rgba(255,255,255,0.1); color: #D1F2EB; border: 1.5px solid rgba(209,242,235,0.3); }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #FF3B30;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    /* ─── Features ─── */
+    .features {
+      padding: 80px 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .features h2 {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 900;
+      color: #013220;
+      margin-bottom: 12px;
+    }
+    .features .subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 48px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background: #F8FFFE;
+      border: 1px solid #D1F2EB;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: #50C878; }
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #013220;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* ─── How It Works ─── */
+    .how-it-works {
+      background: #013220;
+      padding: 80px 32px;
+    }
+    .how-it-works h2 {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 900;
+      color: #D1F2EB;
+      margin-bottom: 48px;
+    }
+    .steps {
+      display: flex;
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .step {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+    .step-number {
+      width: 56px;
+      height: 56px;
+      background: #50C878;
+      color: #013220;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      margin: 0 auto 16px;
+    }
+    .step h3 {
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step p {
+      color: #A8D8C8;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ─── Seller CTA ─── */
+    .seller-cta {
+      padding: 80px 32px;
+      text-align: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FBF7 100%);
+    }
+    .seller-cta h2 {
+      font-size: 36px;
+      font-weight: 900;
+      color: #013220;
+      margin-bottom: 12px;
+    }
+    .seller-cta p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .seller-perks {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .perk {
+      background: #FFFFFF;
+      border: 1px solid #D1F2EB;
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #013220;
+    }
+    .perk span { font-size: 20px; margin-right: 8px; }
+    .cta-btn {
+      display: inline-block;
+      padding: 16px 40px;
+      background: #013220;
+      color: #D1F2EB;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .cta-btn:hover { transform: translateY(-2px); }
+
+    /* ─── Footer ─── */
+    footer {
+      background: #011A12;
+      padding: 40px 32px 24px;
+      color: #A8D8C8;
+    }
+    .footer-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .footer-brand .nav-logo { margin-bottom: 8px; }
+    .footer-brand p { font-size: 13px; color: #6B9B8A; max-width: 280px; }
+    .footer-links h4 {
+      color: #D1F2EB;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .footer-links a {
+      display: block;
+      color: #6B9B8A;
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #50C878; }
+    .footer-bottom {
+      max-width: 1000px;
+      margin: 24px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid #0B3D2E;
+      text-align: center;
+      font-size: 12px;
+      color: #4A7A6A;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 15px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .features h2, .how-it-works h2, .seller-cta h2 { font-size: 28px; }
+      nav { padding: 12px 16px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px 50px; }
+      .features, .seller-cta { padding: 48px 20px; }
+      .how-it-works { padding: 48px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-logo">aila<span>.</span></div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it Works</a>
+      <a href="#sellers">For Sellers</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms-of-service.html">Terms</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Shop <span>Live</span> with Real Sellers</h1>
+      <p>Watch sellers showcase products in real-time. Ask questions, see demos, and buy instantly — all from your phone.</p>
+      <div class="hero-badges">
+        <a href="#" class="badge badge-primary">
+          <div class="live-dot"></div>
+          Coming Soon on App Store
+        </a>
+        <a href="#" class="badge badge-secondary">
+          Coming Soon on Play Store
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <h2>Why AILA Live?</h2>
+    <p class="subtitle">The trust of a local shop, the convenience of online shopping</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📺</div>
+        <h3>Live Product Demos</h3>
+        <p>See products up close in real-time video. No more guessing from static photos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Chat with Sellers</h3>
+        <p>Ask questions directly during the live stream. Get instant answers before you buy.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>One-Tap Buy</h3>
+        <p>Tap, select size, confirm. Buy in under 10 seconds while watching the live stream.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Live-Only Deals</h3>
+        <p>Exclusive prices only available during live streams. The more you watch, the more you save.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <h3>Real-Time Tracking</h3>
+        <p>Track your order from confirmation to delivery with live status updates.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI-Powered</h3>
+        <p>Smart recommendations, auto-moderated chats, and intelligent search across all live streams.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section class="how-it-works" id="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Open the App</h3>
+        <p>Browse live streams from sellers across India. Jewellery, sarees, electronics — everything live.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Watch & Chat</h3>
+        <p>See products demonstrated live. Ask the seller questions in real-time chat.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Buy Instantly</h3>
+        <p>Tap the product, select your size, pay via UPI/cards. Done in 10 seconds.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Get it Delivered</h3>
+        <p>Track your order in real-time. From seller's hands to your doorstep.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seller CTA -->
+  <section class="seller-cta" id="sellers">
+    <h2>Are You a Seller?</h2>
+    <p>Turn your live streams into a shopfront. Go live, showcase products, sell directly to viewers across India.</p>
+    <div class="seller-perks">
+      <div class="perk"><span>🎥</span> Go Live in 1 Tap</div>
+      <div class="perk"><span>📊</span> Real-Time Analytics</div>
+      <div class="perk"><span>💰</span> Low Commission</div>
+      <div class="perk"><span>🚚</span> Integrated Shipping</div>
+    </div>
+    <a href="mailto:aishray1suryawanshi@gmail.com?subject=AILA Live Seller Enquiry" class="cta-btn">Become a Seller</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="nav-logo">aila<span>.</span></div>
+        <p>India's live shopping platform. Watch, chat, buy — all in real-time.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms-of-service.html">Terms of Service</a>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <a href="mailto:aishray1suryawanshi@gmail.com">aishray1suryawanshi@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Trinetra Labs. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
